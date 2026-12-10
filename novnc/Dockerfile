@@ -7,7 +7,7 @@ ARG NOVNC_PORT=8086
 ENV DISPLAY_WIDTH=${DISPLAY_WIDTH} \
     DISPLAY_HEIGHT=${DISPLAY_HEIGHT} \
     NOVNC_PORT=${NOVNC_PORT} \
-    HOME=/root \
+    HOME=/home/novnc \
     LANG=en_US.UTF-8 \
     LANGUAGE=en_US.UTF-8 \
     LC_ALL=C.UTF-8 \
@@ -20,12 +20,17 @@ RUN set -ex && \
         supervisor \
         x11vnc \
         xvfb && \
-    rm -rf /var/cache/apk/* /tmp/* /var/tmp/*
+    rm -rf /var/cache/apk/* /tmp/* /var/tmp/* && \
+    adduser -D novnc
 
 COPY novnc/background.svg /usr/share/backgrounds/xfce/xfce-x.svg
 COPY novnc/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY novnc/entrypoint.sh /app/entrypoint.sh
 
 EXPOSE ${NOVNC_PORT}
+
+USER novnc
+# supervisord writes its log and pid file to the working directory
+WORKDIR /home/novnc
 
 CMD ["/app/entrypoint.sh"]
