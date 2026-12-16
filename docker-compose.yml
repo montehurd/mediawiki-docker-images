@@ -11,7 +11,7 @@ services:
     environment:
       - NOVNC_PORT=8087
     ports:
-      - 8087:8087
+      - 127.0.0.1:8087:8087
     # To test locally, after 'docker compose up' use:
     # http://localhost:8087/vnc_lite.html?autoconnect=true
     # or
@@ -29,7 +29,7 @@ services:
       dockerfile: codex/Dockerfile
     image: ${REGISTRY:-}codex:latest
     ports:
-      - 5173:5173
+      - 127.0.0.1:5173:5173
     # To test locally, after 'docker compose up' use:
     # http://localhost:5173
 
