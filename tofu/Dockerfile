@@ -1,5 +1,5 @@
 FROM ghcr.io/opentofu/opentofu:minimal AS tofu
-FROM python:3.13.5-alpine3.22
+FROM python:3.13.18-alpine3.25
 
 ENV PROJECT_NAME=
 ENV TF_DATA_DIR=.tofu-data
