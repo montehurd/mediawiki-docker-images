@@ -1,4 +1,4 @@
-FROM mariadb:10.11.8
+FROM mariadb:10.11.19
 
 RUN apt-get update && \
     apt-get install -y wget && \
