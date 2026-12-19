@@ -116,7 +116,7 @@ function main() {
 		process.exit( 1 );
 	}
 
-	const installCommand = `npx @puppeteer/browsers install ${ browserInfo.name }@${ browserInfo.version }`;
+	const installCommand = `browsers install ${ browserInfo.name }@${ browserInfo.version }`;
 
 	try {
 		const output = execSync( installCommand, { stdio: 'pipe', cwd: '/var/local/' } ).toString();

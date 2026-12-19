@@ -19,6 +19,11 @@ RUN set -ex && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
+# Downloads the browser when tests start. Installed here, at a version at least
+# 7 days old, so that no tool is fetched at test time
+RUN npm install -g --ignore-scripts --min-release-age=7 @puppeteer/browsers && \
+    npm cache clean --force
+
 WORKDIR /var/www/html/w
 
 CMD ["tail", "-f", "/dev/null"]
