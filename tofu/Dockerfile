@@ -19,7 +19,7 @@ RUN apk add --no-cache \
     python3-dev \
     musl-dev \
     linux-headers \
-    && pip install python-openstackclient \
+    && pip install python-openstackclient==10.7.0 \
     && apk del gcc python3-dev musl-dev linux-headers
 
 WORKDIR /workspace
