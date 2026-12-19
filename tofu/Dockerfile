@@ -1,4 +1,4 @@
-FROM ghcr.io/opentofu/opentofu:minimal AS tofu
+FROM ghcr.io/opentofu/opentofu:1.13.11-minimal@sha256:e7cb7de7e0da44750e7023987ce7a9792c32965a538d21427dce33015fdb607e AS tofu
 FROM python:3.13.18-alpine3.25
 
 ENV PROJECT_NAME=
