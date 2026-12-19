@@ -7,11 +7,14 @@ COPY ./selenium/install-browser-for-puppeteer-core.js \
      ./selenium/install-chrome-dependencies.sh \
      /var/local/
 
+# yq is pinned with a checksum, so a changed download fails the build. Keep its
+# version in step with the yq image in quickstart's common/utility.sh
 RUN set -ex && \
     apt-get update && \
     apt-get install -y --no-install-recommends curl unzip && \
     /var/local/install-chrome-dependencies.sh && \
-    curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/bin/yq && \
+    curl -fL https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64 -o /usr/bin/yq && \
+    echo "129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973  /usr/bin/yq" | sha256sum -c && \
     chmod +x /usr/bin/yq && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
